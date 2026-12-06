@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:WTS.Controls"
+             x:Class="WTS.MainPage"
+             BackgroundColor="#050811"
+             NavigationPage.HasNavigationBar="False"
+             Shell.NavBarIsVisible="False">
+
+    <Grid x:Name="RootLayout">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="220" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 1. ÜST DURUM ÇUBUĞU (PARA, SEVİYE, XP, ZAMAN) -->
+        <Border x:Name="TopStatusPanel" Grid.Row="0" IsVisible="False" BackgroundColor="#0B1120" Stroke="#1E293B" StrokeThickness="1" Padding="12,8">
+            <Grid ColumnDefinitions="*, Auto, *">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <Label x:Name="LblMoney" Text="1.500 ₺" TextColor="#38BDF8" FontSize="18" FontAttributes="Bold"/>
+                    <Label x:Name="LblReputation" Text="İtibar: 10 | Ekip: 0" TextColor="#94A3B8" FontSize="11"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="2">
+                    <Label x:Name="LblLevel" Text="Seviye: 1 / 50" TextColor="#F8FAFC" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <ProgressBar x:Name="XpBar" Progress="0.1" WidthRequest="95" ProgressColor="#22D3EE" BackgroundColor="#1E293B"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="End" Spacing="2">
+                    <Label x:Name="LblDateTime" Text="Yıl 1 · Gün 1 · 08:00" TextColor="#E2E8F0" FontSize="12" FontAttributes="Bold" HorizontalOptions="End"/>
+                    <Label x:Name="LblTenXStatus" Text="10x Paket: 03:00" TextColor="#10B981" FontSize="11" HorizontalOptions="End"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- 2. POV HACKER MASASI & CANLI TERMİNAL KOKPİTİ -->
+        <Grid Grid.Row="1" BackgroundColor="#050811">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnScreenTapped" />
+            </Grid.GestureRecognizers>
+
+            <!-- 10x Kritik Paket Neon Yeşil Katmanı (Kod İçi Efekt) -->
+            <BoxView x:Name="GreenTenXOverlay"
+                     BackgroundColor="#3310B981"
+                     IsVisible="False"
+                     InputTransparent="True"/>
+
+            <!-- Kırmızı Hata Alarm Katmanı (Kod İçi Efekt) -->
+            <BoxView x:Name="RedAlertOverlay"
+                     BackgroundColor="#44EF4444"
+                     IsVisible="False"
+                     InputTransparent="True"/>
+
+            <!-- Monitör Üzeri Canlı Akan Terminal Kodları -->
+            <Border BackgroundColor="#050811"
+                    Stroke="#38BDF8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    MaximumWidthRequest="960"
+                    HorizontalOptions="Center"
+                    Margin="16,0,16,95"
+                    Padding="8,6"
+                    InputTransparent="True">
+                <Label x:Name="LblTerminalFeed"
+                       Text="root@wts-sec:~# sistem hazır. Kod yazmak için klavyeye dokun..."
+                       TextColor="#38BDF8"
+                       FontFamily="monospace"
+                       FontSize="11"
+                       LineBreakMode="WordWrap"/>
+            </Border>
+
+            <!-- Klavye Tıklama Alanı -->
+            <Grid VerticalOptions="End" HeightRequest="95">
+                <Border BackgroundColor="#660F172A"
+                        Stroke="#22D3EE"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 10"
+                        HorizontalOptions="Center"
+                        VerticalOptions="End"
+                        Margin="0,0,0,8"
+                        Padding="14,5"
+                        InputTransparent="True">
+                    <Label x:Name="LblClickHint"
+                           Text="⌨️ KOD YAZ (+1 ₺ / Tık)"
+                           TextColor="#E0F2FE"
+                           FontSize="12"
+                           FontAttributes="Bold"/>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- 3. CANLI BİLDİRİM ŞERİDİ -->
+        <Border Grid.Row="2" BackgroundColor="#0F172A" StrokeThickness="0" Padding="10,5">
+            <Label x:Name="LblBanner"
+                   Text="WTS Siber Güvenlik Merkezi aktif. İlk sözleşmeni seç veya kod yaz."
+                   TextColor="#94A3B8"
+                   FontSize="11"
+                   LineBreakMode="TailTruncation"/>
+        </Border>
+
+        <!-- 4. DİNAMİK YÖNETİM PANELİ (SEKMELERE GÖRE DEĞİŞİR) -->
+        <ScrollView Grid.Row="3" Padding="12">
+            <VerticalStackLayout x:Name="PanelContainer" Spacing="10"/>
+        </ScrollView>
+
+        <HorizontalStackLayout Grid.RowSpan="5"
+                               ZIndex="12"
+                               Spacing="12"
+                               Margin="0,12,92,0"
+                               HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               InputTransparent="True">
+            <Label x:Name="LblTotalLevel"
+                   Text="Seviye: 1 / 50"
+                   TextColor="#A78BFA"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Label x:Name="LblDeviceDateTime"
+                   TextColor="#CBD5E1"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Label x:Name="LblTotalMoney"
+                   Text="1.500 ₺"
+                   TextColor="#38BDF8"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <!-- ÜST SAĞ AÇILIR YÖNETİM MENÜSÜ -->
+        <BoxView Grid.RowSpan="5" ZIndex="10" x:Name="MenuBackdrop"
+                 IsVisible="False"
+                 BackgroundColor="#66000000">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnMenuBackdropTapped" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+        <Button Grid.RowSpan="5" ZIndex="13" Text="☰ MENÜ"
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    Padding="10,6"
+                    Margin="0,8,8,0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    BackgroundColor="#111827"
+                    TextColor="#38BDF8"
+                    BorderColor="#1E293B"
+                    BorderWidth="1"
+                    Clicked="OnMenuClicked" />
+        <Border Grid.RowSpan="5" ZIndex="12" x:Name="TopMenuPanel"
+                    IsVisible="False"
+                    StrokeShape="RoundRectangle 10"
+                    WidthRequest="240"
+                    Margin="0,52,8,0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Start"
+                    BackgroundColor="#0B1120"
+                    Stroke="#22D3EE"
+                    StrokeThickness="1"
+                    Padding="8">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="YÖNETİM PANELİ" TextColor="#38BDF8" FontSize="10" FontAttributes="Bold" Margin="4,2"/>
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="5" RowSpacing="5">
+                        <Button x:Name="MenuOperationsButton" Grid.Row="0" Grid.Column="0" Text="Görevler" FontSize="11" Padding="4,7" BackgroundColor="#1E293B" TextColor="#E2E8F0" Clicked="OnTabOperationsClicked"/>
+                        <Button x:Name="MenuTeamButton" Grid.Row="0" Grid.Column="1" Text="Ekip" FontSize="11" Padding="4,7" BackgroundColor="#1E293B" TextColor="#E2E8F0" Clicked="OnTabTeamClicked"/>
+                        <Button x:Name="MenuCtfButton" Grid.Row="1" Grid.Column="0" Text="CTF" FontSize="11" Padding="4,7" BackgroundColor="#1E293B" TextColor="#E2E8F0" Clicked="OnTabCtfClicked"/>
+                        <Button x:Name="MenuSoftwareButton" Grid.Row="1" Grid.Column="1" Text="Yazılım" FontSize="11" Padding="4,7" BackgroundColor="#1E293B" TextColor="#E2E8F0" Clicked="OnTabSoftwareClicked"/>
+                        <Button x:Name="MenuBankButton" Grid.Row="2" Grid.Column="0" Text="Banka" FontSize="11" Padding="4,7" BackgroundColor="#1E293B" TextColor="#E2E8F0" Clicked="OnTabBankClicked"/>
+                        <Button x:Name="MenuLegacyButton" Grid.Row="2" Grid.Column="1" Text="Miras" FontSize="11" Padding="4,7" BackgroundColor="#1E293B" TextColor="#E2E8F0" Clicked="OnTabLegacyClicked"/>
+                    </Grid>
+                    <Button x:Name="MenuSettingsButton" Text="⚙️ Ayarlar" FontSize="11" Padding="4,7" BackgroundColor="#1E293B" TextColor="#E2E8F0" Clicked="OnTabSettingsClicked"/>
+                    <Button x:Name="MenuAdminButton" Text="🔐 Admin" FontSize="11" Padding="4,7" BackgroundColor="#312E81" TextColor="#E0E7FF" Clicked="OnAdminMenuClicked"/>
+                </VerticalStackLayout>
+            </Border>
+        <AbsoluteLayout Grid.RowSpan="5" ZIndex="9" x:Name="FloatingClickLayer" InputTransparent="True" />
+
+    </Grid>
+</ContentPage>
